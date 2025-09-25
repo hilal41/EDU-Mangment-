@@ -1,0 +1,4 @@
+# This file ensures the wwwroot directory is preserved in git
+# ASP.NET Core requires this directory to exist even if empty
+
+

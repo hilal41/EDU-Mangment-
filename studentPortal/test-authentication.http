@@ -1,0 +1,112 @@
+### Student Portal Authentication Test
+### This file demonstrates how to use JWT authentication to access all application endpoints
+
+### 1. Register a new user
+POST https://localhost:7000/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "password": "Password123!"
+}
+
+### 2. Login with the registered user
+POST https://localhost:7000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "Password123!"
+}
+
+### 3. Copy the token from the login response and use it in the Authorization header below
+### Example: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### 4. Test accessing protected endpoints with valid token
+### Replace YOUR_JWT_TOKEN_HERE with the actual token from login response
+
+### Get user profile (requires authentication)
+GET https://localhost:7000/api/auth/profile
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get all students (requires authentication)
+GET https://localhost:7000/api/students
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get all teachers (requires authentication)
+GET https://localhost:7000/api/teachers
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get all courses (requires authentication)
+GET https://localhost:7000/api/courses
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get dashboard data (requires authentication)
+GET https://localhost:7000/api/dashboard
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Create a new student (requires authentication)
+POST https://localhost:7000/api/students
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane.smith@example.com",
+  "phoneNumber": "123-456-7890",
+  "dateOfBirth": "2000-01-15",
+  "address": "123 Main St, City, State",
+  "department": "Computer Science",
+  "studentId": "STU001",
+  "enrollmentDate": "2024-01-15",
+  "gpa": 3.5,
+  "status": "Active"
+}
+
+### Create a new teacher (requires authentication)
+POST https://localhost:7000/api/teachers
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Dr. Alice",
+  "lastName": "Johnson",
+  "email": "alice.johnson@example.com",
+  "phoneNumber": "987-654-3210",
+  "dateOfBirth": "1980-05-20",
+  "address": "456 Oak Ave, City, State",
+  "department": "Computer Science",
+  "employeeId": "EMP001",
+  "hireDate": "2020-08-15",
+  "salary": 75000,
+  "specialization": "Software Engineering"
+}
+
+### Create a new course (requires authentication)
+POST https://localhost:7000/api/courses
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Advanced C# Programming",
+  "description": "Learn advanced C# concepts and best practices",
+  "code": "CS401",
+  "credits": 3,
+  "level": "Advanced",
+  "department": "Computer Science",
+  "prerequisites": "CS301",
+  "instructorId": "00000000-0000-0000-0000-000000000000"
+}
+
+### 5. Test accessing endpoints without token (should return 401 Unauthorized)
+GET https://localhost:7000/api/students
+
+### 6. Test accessing endpoints with invalid token (should return 401 Unauthorized)
+GET https://localhost:7000/api/students
+Authorization: Bearer invalid_token_here
+
+### 7. Test dashboard health check (this endpoint doesn't require authentication)
+GET https://localhost:7000/api/dashboard/health
